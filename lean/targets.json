@@ -9,5 +9,35 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261224-200357-F990-UniqueEvenOrderNormalizedConnectivityMinimizer",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1faba6ab8fbe8e95edee4eaf6fbdebe47157dcfa11c6d244ea0debc377cf2d25",
+      "source": {
+        "revision": "0f8a85dd4040884938e5d2456759c020353c7ba8",
+        "path": "README.md",
+        "sha256": "94071a30ed8015aced8acd786853324eab45edc3f711021ce62a73574ecd2991",
+        "authors": [
+          "Pei Liu",
+          "Shaowei Sun",
+          "Kinkar Chandra Das"
+        ],
+        "locator": "Section 5, PDF page 14, Conjecture 5.1",
+        "prior_credit": "Pei Liu, Shaowei Sun and Kinkar Chandra Das pose these questions in Section 5 of the fixed arXiv preprint."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $s$, does $K_1\\vee(K_s\\cup K_{s+1})$ uniquely minimize $\\lambda_2(G)+\\lambda_2(\\overline G)$, up to isomorphism, over connected graphs of order $2s+2$?",
+          "title": "The unique even-order minimizer of the normalized connectivity sum",
+          "value": "This target records the exact minimizer and its uniqueness across all connected graphs of each even order in the source. The balanced split can be verified within cones over two cliques, leaving the full graph family to settle."
+        },
+        "zh": {
+          "statement": "对每个正整数 $s$，在所有阶为 $2s+2$ 的连通图中，$K_1\\vee(K_s\\cup K_{s+1})$ 是否是 $\\lambda_2(G)+\\lambda_2(\\overline G)$ 的唯一极小图（在同构意义下）？",
+          "title": "偶数阶图中归一化代数连通度之和的唯一极小图",
+          "value": "命题要求在每个给定偶数阶的所有连通图中确定精确的极小图和同构意义下的唯一性。两个完全图的锥图子类可以直接核算，整类图仍待解决。"
+        }
+      }
+    }
+  }
 }
