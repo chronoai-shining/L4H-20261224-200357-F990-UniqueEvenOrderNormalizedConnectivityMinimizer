@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest allowed parameter is one, giving four vertices and the paw candidate.",
+      "clause": "orders",
+      "conclusion": "A positive integer parameter gives an even order of twice that parameter plus two.",
+      "definitions": "A positive integer parameter gives an even order of twice that parameter plus two.",
+      "dependencies": "Equation three gives the degree-weighted quotient with each unordered edge counted once, and Lemma 2.2 gives zero for disconnected graphs.",
+      "hypotheses": "Only the competing graph is required to be connected, and the complement may have an isolated vertex or several components.",
+      "nonvacuity": "The connected paw at parameter one supplies an explicit candidate, alongside the other connected four-vertex isomorphism classes.",
+      "quantifiers": "The order parameter is any positive natural integer, followed by all connected simple graphs with the specified order.",
+      "scope_and_credit": "The concluding even-order minimization is the conjecture of the fixed preprint. The separate first-order computation does not resolve all positive parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest order the cliques have one and two vertices and the universal vertex gives the paw.",
+      "clause": "candidate",
+      "conclusion": "The candidate has one universal vertex and two disjoint cliques of consecutive positive sizes with no edges between the cliques.",
+      "definitions": "The candidate has one universal vertex and two disjoint cliques of consecutive positive sizes with no edges between the cliques.",
+      "dependencies": "Equation three gives the degree-weighted quotient with each unordered edge counted once, and Lemma 2.2 gives zero for disconnected graphs.",
+      "hypotheses": "Only the competing graph is required to be connected, and the complement may have an isolated vertex or several components.",
+      "nonvacuity": "The connected paw at parameter one supplies an explicit candidate, alongside the other connected four-vertex isomorphism classes.",
+      "quantifiers": "The order parameter is any positive natural integer, followed by all connected simple graphs with the specified order.",
+      "scope_and_credit": "The concluding even-order minimization is the conjecture of the fixed preprint. The separate first-order computation does not resolve all positive parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate itself has an isolated vertex in its complement and remains in the permitted domain.",
+      "clause": "domain",
+      "conclusion": "The competitors are all connected simple graphs on the same labeled finite vertex type, regardless of whether their complements are connected.",
+      "definitions": "The competitors are all connected simple graphs on the same labeled finite vertex type, regardless of whether their complements are connected.",
+      "dependencies": "Equation three gives the degree-weighted quotient with each unordered edge counted once, and Lemma 2.2 gives zero for disconnected graphs.",
+      "hypotheses": "Only the competing graph is required to be connected, and the complement may have an isolated vertex or several components.",
+      "nonvacuity": "The connected paw at parameter one supplies an explicit candidate, alongside the other connected four-vertex isomorphism classes.",
+      "quantifiers": "The order parameter is any positive natural integer, followed by all connected simple graphs with the specified order.",
+      "scope_and_credit": "The concluding even-order minimization is the conjecture of the fixed preprint. The separate first-order computation does not resolve all positive parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order four the candidate has a disconnected complement and total equal to its own normalized gap.",
+      "clause": "objective",
+      "conclusion": "The objective adds the normalized gaps of the graph and complement, using zero for a disconnected input as in Lemma 2.2.",
+      "definitions": "The objective adds the normalized gaps of the graph and complement, using zero for a disconnected input as in Lemma 2.2.",
+      "dependencies": "Equation three gives the degree-weighted quotient with each unordered edge counted once, and Lemma 2.2 gives zero for disconnected graphs.",
+      "hypotheses": "Only the competing graph is required to be connected, and the complement may have an isolated vertex or several components.",
+      "nonvacuity": "The connected paw at parameter one supplies an explicit candidate, alongside the other connected four-vertex isomorphism classes.",
+      "quantifiers": "The order parameter is any positive natural integer, followed by all connected simple graphs with the specified order.",
+      "scope_and_credit": "The concluding even-order minimization is the conjecture of the fixed preprint. The separate first-order computation does not resolve all positive parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All 38 labeled connected graphs on four vertices fall into six isomorphism classes, and the paw total is strictly below the others.",
+      "clause": "minimum",
+      "conclusion": "The candidate objective is required to be no larger than the objective of every connected competitor.",
+      "definitions": "The candidate objective is required to be no larger than the objective of every connected competitor.",
+      "dependencies": "Equation three gives the degree-weighted quotient with each unordered edge counted once, and Lemma 2.2 gives zero for disconnected graphs.",
+      "hypotheses": "Only the competing graph is required to be connected, and the complement may have an isolated vertex or several components.",
+      "nonvacuity": "The connected paw at parameter one supplies an explicit candidate, alongside the other connected four-vertex isomorphism classes.",
+      "quantifiers": "The order parameter is any positive natural integer, followed by all connected simple graphs with the specified order.",
+      "scope_and_credit": "The concluding even-order minimization is the conjecture of the fixed preprint. The separate first-order computation does not resolve all positive parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Twelve labeled four-vertex graphs are paws and belong to one minimizing isomorphism class.",
+      "clause": "uniqueness",
+      "conclusion": "Equality of values characterizes precisely the graphs isomorphic to the candidate rather than one particular labeling.",
+      "definitions": "Equality of values characterizes precisely the graphs isomorphic to the candidate rather than one particular labeling.",
+      "dependencies": "Equation three gives the degree-weighted quotient with each unordered edge counted once, and Lemma 2.2 gives zero for disconnected graphs.",
+      "hypotheses": "Only the competing graph is required to be connected, and the complement may have an isolated vertex or several components.",
+      "nonvacuity": "The connected paw at parameter one supplies an explicit candidate, alongside the other connected four-vertex isomorphism classes.",
+      "quantifiers": "The order parameter is any positive natural integer, followed by all connected simple graphs with the specified order.",
+      "scope_and_credit": "The concluding even-order minimization is the conjecture of the fixed preprint. The separate first-order computation does not resolve all positive parameters.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d99872900d30a7c9b6fca33ab9fa6cdd90b883e089354c348f371a465868efd4",
+  "repository": "lean4human/L4H-20261224-200357-F990-UniqueEvenOrderNormalizedConnectivityMinimizer",
+  "reviewer_operation": "site-review-1cY5g-natW4-_IK0-EwL7ufPhGLDkljpB4VttoOgdfg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source's concluding conjecture gives a positive parameter, the complete balanced two-clique cone, all connected competitors at each even order, the normalized connectivity sum, minimization and uniqueness up to graph isomorphism. The target has both an inequality and an equality characterization. The first order was checked independently.",
+  "source_digest": "94071a30ed8015aced8acd786853324eab45edc3f711021ce62a73574ecd2991",
+  "target_id": "proposition"
+}
