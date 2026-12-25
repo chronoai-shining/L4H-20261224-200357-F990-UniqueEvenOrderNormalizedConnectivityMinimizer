@@ -18,7 +18,9 @@ $$
 \frac2N+\frac{2\mu}{N-1+\mu},\qquad \mu=\frac4{N(N+1)}.
 $$
 
-This exceeds $U_N$ for $N\ge3$. Lean proves the strict comparison in `Cone.balanced_cone_strict_below_large_diameter`. The remaining cases include competing graphs of diameter at most three on both sides, and the case of a disconnected complement. [Lemma 2.5](https://arxiv.org/html/2612.32121v1#S2.Thmtheorem5)
+This exceeds $U_N$ for $N\ge3$. Lean proves the strict comparison in `Cone.balanced_cone_strict_below_large_diameter`. A second unconditional comparison, `Cone.balanced_cone_strict_below_disconnected_complement`, covers disconnected complements with no isolated vertex. Their components each have at most $n-2$ vertices. Summing the complete-graph energy bound over those components gives an ordinary gap of at least two for the competitor.
+
+For orders at least six with both diameters at most three, `Cone.balanced_cone_strict_below_short_diameters` proves strict separation from the ordinary Laplacian Nordhaus–Gaddum bound as an explicit hypothesis. Einollahzadeh and Karkhaneei proved that bound in their paper, and Liu, Sun and Das cite it as Theorem 2.4. The Lean theorem takes the inequality as a hypothesis. The remaining formal cases include graphs with a universal vertex and the order-four case when both graphs are connected. [Theorem 2.4](https://arxiv.org/html/2612.32121v1#S2.Thmtheorem4) [Lemma 2.5](https://arxiv.org/html/2612.32121v1#S2.Thmtheorem5)
 
 ## Replay
 
@@ -33,10 +35,10 @@ lake env sh -c '
   dir="$2/research/large-diameter-rigidity"
   target="$2/lean/targets/proposition"
   lean --trust=0 --root="$target" -o "$1/Target.olean" "$target/Target.lean" || exit
-  for part in ConeScalar ConeFinite ConeEnergy ConeDiameter ConePathEnergy ConeStationary ConeTwoSteps ConeLargeDiameter ConeCandidateBound; do
+  for part in ConeScalar ConeFinite ConeEnergy ConeDiameter ConePathEnergy ConeStationary ConeTwoSteps ConeLargeDiameter ConeCandidateBound ConeDisconnectedComplement ConeSmallDiameter; do
     lean --trust=0 --root="$dir" -o "$1/$part.olean" "$dir/$part.lean" || exit
   done
-  leanchecker ConeCandidateBound
+  leanchecker ConeSmallDiameter
 ' sh "$work" "$repo"
 ```
 
