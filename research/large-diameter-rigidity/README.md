@@ -22,7 +22,9 @@ This exceeds $U_N$ for $N\ge3$. Lean proves the strict comparison in `Cone.balan
 
 For orders at least six with both diameters at most three, `Cone.balanced_cone_strict_below_short_diameters` proves strict separation from the ordinary Laplacian Nordhaus–Gaddum bound as an explicit hypothesis. Einollahzadeh and Karkhaneei proved that bound in their paper, and Liu, Sun and Das cite it as Theorem 2.4. The Lean theorem takes the inequality as a hypothesis. In order four, `Cone.balanced_cone_strict_below_both_connected_order_four` proves strict separation whenever both graphs are connected. A kernel-checked enumeration of the 64 labelled graphs shows that both graphs in this case are paths. A sum of squares gives an ordinary gap of at least $7/12$ for each path.
 
-For the universal-vertex case, `Cone.sign_clique_rigidity` and `Cone.sign_clique_balanced` show that a unit vector on the remaining vertices satisfying the stated edge and missing-edge energy bound forces two cliques of orders $s$ and $s+1$. Connecting that energy hypothesis to the cone’s normalized Rayleigh minimum remains to be formalized. [Theorem 2.4](https://arxiv.org/html/2612.32121v1#S2.Thmtheorem4) [Lemma 2.5](https://arxiv.org/html/2612.32121v1#S2.Thmtheorem5)
+For a graph with a universal vertex, `Cone.universal_rigidity_below_threshold` identifies the candidate up to graph isomorphism whenever its normalized gap is at most the candidate’s threshold. The proof attains the normalized Rayleigh minimum, translates the vector so its restriction off the hub has mean zero, and transfers the resulting energy bound to the two sign cliques.
+
+`Cone.full_target_of_ordinary_laplacian_sum` assembles the cases into the original minimization and uniqueness statement. Its explicit hypothesis is the ordinary Laplacian sum inequality for pairs of connected graphs in orders at least six. Einollahzadeh and Karkhaneei proved that inequality in print. The Lean development also verifies the product-of-differences argument for the case in which the two ordinary minimizing vectors have ranges at most one. The general ordinary Laplacian inequality remains the step needed to remove the hypothesis in Lean. [Einollahzadeh and Karkhaneei, Theorem 1](https://arxiv.org/abs/1901.02047)
 
 ## Replay
 
@@ -37,10 +39,10 @@ lake env sh -c '
   dir="$2/research/large-diameter-rigidity"
   target="$2/lean/targets/proposition"
   lean --trust=0 --root="$target" -o "$1/Target.olean" "$target/Target.lean" || exit
-  for part in ConeScalar ConeFinite ConeEnergy ConeDiameter ConePathEnergy ConeStationary ConeTwoSteps ConeLargeDiameter ConeCandidateBound ConeDisconnectedComplement ConeSmallDiameter ConeOrderFour ConeSignRigidity; do
+  for part in ConeScalar ConeFinite ConeEnergy ConeDiameter ConePathEnergy ConeStationary ConeTwoSteps ConeLargeDiameter ConeCandidateBound ConeDisconnectedComplement ConeSmallDiameter ConeOrderFour ConeSignRigidity ConeUniversalEnergy ConeUniversalIso ConeNormalizedMinimum ConeUniversalRigidity ConeFinalReduction ConeOrdinaryGapProduct ConeSquareLocal; do
     lean --trust=0 --root="$dir" -o "$1/$part.olean" "$dir/$part.lean" || exit
   done
-  leanchecker ConeOrderFour && leanchecker ConeSignRigidity
+  leanchecker ConeSquareLocal && leanchecker ConeOrdinaryGapProduct
 ' sh "$work" "$repo"
 ```
 
